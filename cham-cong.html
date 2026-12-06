@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chấm công & tính lương</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f1;--sf:#fff;--ink:#14211f;--mut:#60706d;--ln:#d5dedc;--ac:#0f5c55;--acs:#d9ece9;--ot:#b45309;--ots:#fbeedb;--sun:#b42318;--lv:#2f5fb3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1514;--sf:#172220;--ink:#e6efed;--mut:#93a5a2;--ln:#2a3a37;--ac:#5fc4b8;--acs:#1c3a36;--ot:#f0a24b;--ots:#3a2d19;--sun:#ff8a7a;--lv:#8fb2f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1514;--sf:#172220;--ink:#e6efed;--mut:#93a5a2;--ln:#2a3a37;--ac:#5fc4b8;--acs:#1c3a36;--ot:#f0a24b;--ots:#3a2d19;--sun:#ff8a7a;--lv:#8fb2f0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;font-weight:700}
+.nav{display:flex;align-items:center;gap:6px}
+.nav b{min-width:120px;text-align:center;font-size:16px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pri{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:500}
+.g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.col{display:grid;gap:14px;min-width:0}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:700}
+.total{font-size:30px;font-weight:700;color:var(--ac);line-height:1.1}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--ln)}
+.row:last-child{border:0}
+.row span:first-child{color:var(--mut)}
+.row.ot b{color:var(--ot)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
+.wd.s{color:var(--sun)}
+.d{min-height:62px;border:1px solid var(--ln);border-radius:8px;padding:4px 5px;text-align:left;background:var(--sf);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.d.e{visibility:hidden;border:0}
+.d .n{font-weight:700;font-size:15px;line-height:1}
+.d .l{font-size:11px;color:var(--lv);line-height:1}
+.d.sun .n{color:var(--sun)}
+.d.m1 .l,.d.r .l{font-weight:700}
+.d .t{font-size:10.5px;line-height:1.1;color:var(--ac);font-weight:500;white-space:nowrap}
+.d.w{background:var(--acs)}
+.d.o{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--ln) 5px 6px)}
+.d.l2{border-style:dashed;border-color:var(--ac)}
+.d .t i{font-style:normal;color:var(--ot)}
+.d.today{box-shadow:0 0 0 2px var(--ot)}
+.d.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.lunar-info{color:var(--lv);font-size:13px;margin:-4px 0 10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:3px;font-size:12.5px;color:var(--mut)}
+input,select{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;width:100%;color:var(--ink)}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:700}
+details .f{margin-top:10px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){
+.g{grid-template-columns:minmax(0,1fr)}
+#sumcol{order:-1}
+.d{min-height:54px;padding:3px}
+.d .t{font-size:9.5px}
+.wrap{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<h1>Chấm công &amp; tính lương</h1>
+<div class="nav">
+<button id="prev" aria-label="Tháng trước">‹</button>
+<b id="mt"></b>
+<button id="next" aria-label="Tháng sau">›</button>
+<button id="today">Hôm nay</button>
+</div>
+</div>
+<div class="g">
+<div class="col">
+<section class="card">
+<div class="cal" id="cal"></div>
+<div class="leg"><span>Số lớn: dương lịch</span><span style="color:var(--lv)">Số nhỏ xanh: âm lịch</span><span>Viền cam: hôm nay</span></div>
+</section>
+<section class="card" id="ed"></section>
+</div>
+<div class="col" id="sumcol">
+<section class="card" id="sum"></section>
+<section class="card">
+<details id="cfg" open>
+<summary>Cài đặt lương</summary>
+<div class="f">
+<label class="full">Cách tính lương
+<select id="mode"><option value="hour">Theo giờ</option><option value="day">Theo ngày</option></select></label>
+<label class="full"><span id="ratelab">Giá tiền / giờ (₫)</span><input id="rate" type="number" inputmode="decimal" min="0"></label>
+<label>Giờ chuẩn / ngày<input id="std" type="number" inputmode="decimal" min="1" step="0.5"></label>
+<label>Hệ số TC ngày thường<input id="m1" type="number" inputmode="decimal" step="0.1"></label>
+<label>Hệ số TC cuối tuần<input id="m2" type="number" inputmode="decimal" step="0.1"></label>
+<label>Hệ số TC ngày lễ<input id="m3" type="number" inputmode="decimal" step="0.1"></label>
+</div>
+<p class="hint">Dữ liệu được lưu ngay trên trình duyệt của bạn.</p>
+</details>
+</section>
+</div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const K='chamcong:v1';
+const DEF={mode:'hour',rate:30000,std:8,m1:1.5,m2:2,m3:3};
+let S={cfg:{...DEF},days:{},ex:{}};
+try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r){S.cfg={...DEF,...r.cfg};S.days=r.days||{};S.ex=r.ex||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const vnd=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
+const num=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
+
+/* ===== Lịch âm (thuật toán Hồ Ngọc Đức, múi giờ +7) ===== */
+const PI=Math.PI,TZ=7;
+function jd(d,m,y){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,r=PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*r);
+const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,P=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+let C=(0.1734-0.000393*T)*Math.sin(M*r)+0.0021*Math.sin(2*r*M)-0.4068*Math.sin(P*r)+0.0161*Math.sin(r*2*P)-0.0004*Math.sin(r*3*P)+0.0104*Math.sin(r*2*F)-0.0051*Math.sin(r*(M+P))-0.0074*Math.sin(r*(M-P))+0.0004*Math.sin(r*(2*F+M))-0.0004*Math.sin(r*(2*F-M))-0.0006*Math.sin(r*(2*F+P))+0.0010*Math.sin(r*(2*F-P))+0.0005*Math.sin(r*(2*P+M));
+const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}
+function sunLong(j){const T=(j-2451545)/36525,T2=T*T,r=PI/180,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+const DL=(1.9146-0.004817*T-0.000014*T2)*Math.sin(r*M)+(0.019993-0.000101*T)*Math.sin(r*2*M)+0.00029*Math.sin(r*3*M);let L=(L0+DL)*r;return L-PI*2*Math.floor(L/(PI*2))}
+const sl=d=>Math.floor(sunLong(d-0.5-TZ/24)/PI*6);
+const nmd=k=>Math.floor(newMoon(k)+0.5+TZ/24);
+function m11(y){const off=jd(31,12,y)-2415021,k=Math.floor(off/29.530588853);let nm=nmd(k);if(sl(nm)>=9)nm=nmd(k-1);return nm}
+function leapOff(a){const k=Math.floor((a-2415021.076998695)/29.530588853+0.5);let last=0,i=1,arc=sl(nmd(k+i));do{last=arc;i++;arc=sl(nmd(k+i))}while(arc!=last&&i<14);return i-1}
+const lcache={};
+function lunar(dd,mm,yy){const ck=yy*10000+mm*100+dd;if(lcache[ck])return lcache[ck];
+const dn=jd(dd,mm,yy),k=Math.floor((dn-2415021.076998695)/29.530588853);let ms=nmd(k+1);if(ms>dn)ms=nmd(k);
+let a=m11(yy),b=a,ly;if(a>=ms){ly=yy;a=m11(yy-1)}else{ly=yy+1;b=m11(yy+1)}
+const ld=dn-ms+1,diff=Math.floor((ms-a)/29);let leap=0,lm=diff+11;
+if(b-a>365){const lo=leapOff(a);if(diff>=lo){lm=diff+10;if(diff==lo)leap=1}}
+if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return lcache[ck]=[ld,lm,ly,leap]}
+const CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const canchi=y=>CAN[(y+6)%10]+' '+CHI[(y+8)%12];
+const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+
+/* ===== Trạng thái ===== */
+let view=new Date();view.setDate(1);
+let sel=key(new Date());
+const todayK=key(new Date());
+const kindOf=(k,e)=>{if(e&&e.k)return e.k;return new Date(k+'T00:00').getDay()===0?2:1};
+const hourly=()=>{const c=S.cfg;return c.mode==='day'?c.rate/(c.std||8):c.rate};
+
+/* ===== Vẽ lịch ===== */
+function renderCal(){
+const y=view.getFullYear(),m=view.getMonth();
+$('#mt').textContent='Tháng '+(m+1)+' / '+y;
+let h=['T2','T3','T4','T5','T6','T7','CN'].map((w,i)=>`<div class="wd${i==6?' s':''}">${w}</div>`).join('');
+const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+for(let i=0;i<off;i++)h+='<div class="d e"></div>';
+for(let d=1;d<=n;d++){
+const k=y+'-'+pad(m+1)+'-'+pad(d),e=S.days[k],dow=new Date(y,m,d).getDay();
+const [ld,lm,,lp]=lunar(d,m+1,y);
+const cls=['d'];if(dow==0)cls.push('sun');if(ld==1)cls.push('m1');if(ld==15)cls.push('r');
+if(k==todayK)cls.push('today');if(k==sel)cls.push('sel');
+let t='';
+if(e){if(e.t=='w')cls.push('w');if(e.t=='o')cls.push('o');if(e.t=='l')cls.push('l2');
+if(e.t=='o')t='Nghỉ';else{t=(e.t=='l'?'Phép ':'')+fmt(num(e.h))+'h';if(num(e.o)>0)t+=` <i>+${fmt(num(e.o))}</i>`}}
+h+=`<button class="${cls.join(' ')}" data-k="${k}"><span class="n">${d}</span><span class="l">${ld==1?ld+'/'+lm+(lp?'n':''):ld}</span><span class="t">${t}</span></button>`}
+$('#cal').innerHTML=h}
+
+/* ===== Chỉnh sửa ngày ===== */
+function renderEd(){
+const [y,m,d]=sel.split('-').map(Number);const dt=new Date(y,m-1,d);
+const e=S.days[sel]||{},[ld,lm,ly,lp]=lunar(d,m,y),k=kindOf(sel,e);
+$('#ed').innerHTML=`<h2>${WD[dt.getDay()]}, ${d}/${m}/${y}</h2>
+<p class="lunar-info">Âm lịch: ngày ${ld} tháng ${lm}${lp?' (nhuận)':''} năm ${canchi(ly)}${ld==1?' · Mùng một':''}${ld==15?' · Rằm':''}</p>
+<div class="seg" id="ty">
+<button data-t="w" class="${e.t=='w'?'on':''}">Đi làm</button>
+<button data-t="l" class="${e.t=='l'?'on':''}">Nghỉ phép (có lương)</button>
+<button data-t="o" class="${e.t=='o'?'on':''}">Nghỉ không lương</button>
+</div>
+<div class="f">
+<label>Giờ làm<input id="eh" type="number" inputmode="decimal" min="0" step="0.5" value="${e.h??''}" placeholder="${S.cfg.std}"></label>
+<label>Giờ tăng ca<input id="eo" type="number" inputmode="decimal" min="0" step="0.5" value="${e.o??''}" placeholder="0"></label>
+<label>Loại ngày tăng ca<select id="ek"><option value="1"${k==1?' selected':''}>Ngày thường (×${S.cfg.m1})</option><option value="2"${k==2?' selected':''}>Cuối tuần (×${S.cfg.m2})</option><option value="3"${k==3?' selected':''}>Ngày lễ (×${S.cfg.m3})</option></select></label>
+<label>Ghi chú<input id="en" type="text" value="${(e.n||'').replace(/"/g,'&quot;')}" placeholder="Ví dụ: làm ca đêm"></label>
+<div class="full seg" style="margin:0"><button class="pri" id="full">Chấm đủ ${S.cfg.std} giờ</button><button id="clr">Xóa ngày này</button></div>
+</div>`}
+
+/* ===== Tổng kết tháng ===== */
+function calc(){
+const y=view.getFullYear(),m=view.getMonth(),p=y+'-'+pad(m+1)+'-';
+let H=0,O=0,days=0,otPay=0;const hr=hourly();
+for(const k in S.days){if(!k.startsWith(p))continue;const e=S.days[k];if(e.t=='o')continue;
+const h=num(e.h),o=num(e.o);H+=h;O+=o;if(h>0)days+=h/(S.cfg.std||8);otPay+=o*hr*S.cfg[{1:'m1',2:'m2',3:'m3'}[kindOf(k,e)]]}
+const ex=S.ex[p.slice(0,7)]||{};
+const base=H*hr,a=num(ex.a),dd=num(ex.d);
+return{H,O,days,base,otPay,a,dd,total:base+otPay+a-dd,hr,ym:p.slice(0,7)}}
+function renderSum(){
+const c=calc();
+$('#sum').innerHTML=`<h2>Tháng ${view.getMonth()+1}/${view.getFullYear()}</h2>
+<div class="total">${vnd(c.total)}</div><div class="hint" style="margin-bottom:8px">Thực nhận dự kiến</div>
+<div class="row"><span>Ngày công</span><b>${fmt(c.days)} ngày</b></div>
+<div class="row"><span>Tổng giờ làm</span><b>${fmt(c.H)} giờ</b></div>
+<div class="row ot"><span>Giờ tăng ca</span><b>${fmt(c.O)} giờ</b></div>
+<div class="row"><span>Đơn giá quy ra giờ</span><b>${vnd(c.hr)}</b></div>
+<div class="row"><span>Lương cơ bản</span><b>${vnd(c.base)}</b></div>
+<div class="row ot"><span>Tiền tăng ca</span><b>${vnd(c.otPay)}</b></div>
+<div class="f" style="margin-top:10px">
+<label>Phụ cấp / thưởng (₫)<input id="xa" type="number" inputmode="decimal" min="0" value="${c.a||''}" placeholder="0"></label>
+<label>Ứng / khấu trừ (₫)<input id="xd" type="number" inputmode="decimal" min="0" value="${c.dd||''}" placeholder="0"></label>
+</div>`}
+
+function renderCfg(){const c=S.cfg;$('#mode').value=c.mode;$('#rate').value=c.rate;$('#std').value=c.std;['m1','m2','m3'].forEach(k=>$('#'+k).value=c[k]);
+$('#ratelab').textContent=c.mode=='day'?'Giá tiền / ngày (₫)':'Giá tiền / giờ (₫)'}
+const all=()=>{renderCal();renderEd();renderSum()};
+
+/* ===== Sự kiện ===== */
+$('#cal').addEventListener('click',ev=>{const b=ev.target.closest('.d[data-k]');if(!b)return;sel=b.dataset.k;renderCal();renderEd()});
+$('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);sel=key(new Date(view.getFullYear(),view.getMonth(),1));all()};
+$('#next').onclick=()=>{view.setMonth(view.getMonth()+1);sel=key(new Date(view.getFullYear(),view.getMonth(),1));all()};
+$('#today').onclick=()=>{view=new Date();view.setDate(1);sel=todayK;all()};
+function ent(){return S.days[sel]||(S.days[sel]={t:'w'})}
+$('#ed').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.dataset.t){const e=ent();e.t=b.dataset.t;if(e.t=='o'){e.h=0;e.o=0}else if(e.h===undefined||e.h===''||num(e.h)==0)e.h=S.cfg.std;save();all()}
+else if(b.id=='full'){const e=ent();e.t='w';e.h=S.cfg.std;save();all()}
+else if(b.id=='clr'){delete S.days[sel];save();all()}});
+$('#ed').addEventListener('input',ev=>{const id=ev.target.id,e=ent();
+if(id=='eh')e.h=ev.target.value;else if(id=='eo')e.o=ev.target.value;else if(id=='en')e.n=ev.target.value;
+else if(id=='ek'){e.k=+ev.target.value}
+if(e.t=='o'&&(id=='eh'||id=='eo')&&num(ev.target.value)>0)e.t='w';
+save();renderCal();renderSum()});
+$('#ed').addEventListener('change',ev=>{if(ev.target.id=='eh'||ev.target.id=='eo')renderEd()});
+$('#sum').addEventListener('input',ev=>{if(ev.target.id!='xa'&&ev.target.id!='xd')return;
+const ym=calc().ym,x=S.ex[ym]||(S.ex[ym]={});x[ev.target.id=='xa'?'a':'d']=ev.target.value;save();
+const c=calc();document.querySelector('#sum .total').textContent=vnd(c.total)});
+$('#cfg').addEventListener('input',ev=>{const id=ev.target.id;if(!id)return;
+S.cfg[id]=id=='mode'?ev.target.value:num(ev.target.value);save();
+if(id=='mode'){renderCfg()}renderEd();renderCal();renderSum()});
+renderCfg();all();
+</script>
+</body>
+</html>
